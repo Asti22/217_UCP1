@@ -58,5 +58,18 @@ app.put('/films/:id', async (req, res) => {
     }
 });
 
+app.delete('/films/:id', async (req, res) => {
+    try {
+        const film = await db.Film.findByPk(req.params.id);
+        if (!film) {
+            return res.status(404).json({ error: 'Film not found' });
+        }
+        await film.destroy();
+        res.status(204).send();
+    } catch (error) {
+        res.status(500).json({ error: 'Failed to delete film' });
+    }
+});
+
 
 
