@@ -42,5 +42,21 @@ app.get('/films', async (req, res) => {
     }
 });
 
+app.put('/films/:id', async (req, res) => {
+    try {
+        const film = await db.Film.findByPk(req.params.id);
+        if (!film) {
+            return res.status(404).json({ error: 'Film not found' });
+        }
+        film.title = req.body.title || film.title;
+        film.description = req.body.description || film.description;
+        film.releaseYear = req.body.releaseYear || film.releaseYear;
+        await film.save();
+        res.status(200).json(film);
+    } catch (error) {
+        res.status(500).json({ error: 'Failed to update film' });
+    }
+});
+
 
 
