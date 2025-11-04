@@ -33,3 +33,14 @@ app.post('/films', async (req, res) => {
     }
 });
 
+app.get('/films', async (req, res) => {
+    try {
+        const films = await db.Film.findAll();
+        res.status(200).json(films);
+    } catch (error) {
+        res.status(500).json({ error: 'Failed to retrieve films' });
+    }
+});
+
+
+
